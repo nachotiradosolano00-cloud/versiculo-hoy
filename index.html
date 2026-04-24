@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Versículo del Día - Reflexión Diaria</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;1,500&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Fondo con imagen de naturaleza (Unsplash) y fuente principal */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-image: url('https://images.unsplash.com/photo-1470240731273-7821a6eeb6bd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Efecto cristal (Glassmorphism) para la tarjeta */
+        .container {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 50px 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            max-width: 600px;
+            width: 100%;
+            animation: fadeIn 1.5s ease-in-out;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 { 
+            color: #2c3e50; 
+            font-size: 1rem; 
+            text-transform: uppercase; 
+            letter-spacing: 3px; 
+            margin-bottom: 30px; 
+            font-weight: 600;
+        }
+
+        /* Fuente clásica para el versículo */
+        .versiculo { 
+            font-family: 'Lora', serif;
+            font-size: 2rem; 
+            font-style: italic; 
+            color: #1a252f; 
+            margin-bottom: 15px; 
+            line-height: 1.5; 
+        }
+
+        .cita { 
+            font-weight: 600; 
+            color: #e67e22; 
+            margin-bottom: 30px; 
+            display: block; 
+            font-size: 1.1rem;
+        }
+
+        .reflexion-box { 
+            border-top: 1px solid rgba(0,0,0,0.1); 
+            padding-top: 25px; 
+            text-align: left; 
+        }
+
+        .reflexion-titulo { 
+            font-weight: 600; 
+            color: #2c3e50; 
+            margin-bottom: 10px; 
+            display: block; 
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .reflexion-texto { 
+            line-height: 1.7; 
+            color: #444; 
+            font-size: 1.05rem;
+        }
+
+        /* Botón de compartir */
+        .btn-compartir {
+            margin-top: 30px;
+            background-color: #2c3e50;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .btn-compartir:hover { background-color: #1a252f; }
+        
+        /* Espacio para Google AdSense */
+        .ads-container { 
+            margin-top: 40px; 
+            padding: 15px; 
+            background: rgba(250, 250, 250, 0.6); 
+            border: 1px dashed #bbb; 
+            color: #777; 
+            font-size: 0.85rem; 
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Palabra de Vida</h1>
+        
+        <div id="contenido-biblico">
+            <div class="versiculo" id="versiculo">Cargando...</div>
+            <span class="cita" id="cita"></span>
+            
+            <div class="reflexion-box">
+                <span class="reflexion-titulo">Reflexión para hoy</span>
+                <p class="reflexion-texto" id="reflexion"></p>
+            </div>
+        </div>
+
+        <button class="btn-compartir" onclick="compartir()">Compartir Frase del Día 📤</button>
+
+        <div class="ads-container">
+            Espacio reservado para Anuncios (AdSense)
+        </div>
+    </div>
+
+    <script>
+        const contenido = [
+            {
+                v: "«Todo lo puedo en Cristo que me fortalece.»",
+                c: "Filipenses 4:13",
+                r: "A veces los desafíos del día parecen insuperables, pero esta promesa nos recuerda que nuestra fuerza no viene de nuestras capacidades humanas, sino de la presencia de Dios en nosotros. Confía hoy en que tienes lo necesario para vencer."
+            },
+            {
+                v: "«El Señor es mi pastor; nada me faltará.»",
+                c: "Salmos 23:1",
+                r: "En un mundo de ansiedad por el futuro, descansar en que Dios provee es un acto de fe. No solo se refiere a lo material, sino a la paz, la guía y el consuelo que tu alma necesita en este momento."
+            },
+            {
+                v: "«Busquen primero el reino de Dios y su justicia, y todas estas cosas les serán añadidas.»",
+                c: "Mateo 6:33",
+                r: "Nuestras prioridades definen nuestra paz. Cuando ponemos a Dios en el centro, nuestras preocupaciones diarias ocupan el lugar correcto. No te afanes por el mañana, vive tu fe hoy."
+            }
+        ];
+
+        function actualizarContenido() {
+            const hoy = new Date();
+            const inicioAnio = new Date(hoy.getFullYear(), 0, 0);
+            const dif = hoy - inicioAnio;
+            const unDia = 1000 * 60 * 60 * 24;
+            const diaDelAnio = Math.floor(dif / unDia);
+
+            const indice = diaDelAnio % contenido.length;
+            const seleccion = contenido[indice];
+
+            document.getElementById('versiculo').innerText = seleccion.v;
+            document.getElementById('cita').innerText = seleccion.c;
+            document.getElementById('reflexion').innerText = seleccion.r;
+            
+            // Guardamos el texto actual para poder compartirlo luego
+            window.textoParaCompartir = `${seleccion.v} - ${seleccion.c}\n\nLéelo en: [Aquí irá el enlace de tu web]`;
+        }
+
+        // Función para el botón de compartir (Usa la función nativa del móvil si está disponible)
+        function compartir() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Versículo del Día',
+                    text: window.textoParaCompartir
+                }).catch(console.error);
+            } else {
+                alert("Copia esta frase para compartir:\n\n" + window.textoParaCompartir);
+            }
+        }
+
+        actualizarContenido();
+    </script>
+</body>
+</html>
